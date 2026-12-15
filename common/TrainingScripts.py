@@ -218,7 +218,11 @@ def get_Stats(W):
     spec_norm = torch.linalg.vector_norm(W, ord=2)
     return fro_norm, inf_norm, spec_norm
 
-def make_target_param(n, rand_seed, spectrum, eye=False):
+def make_target_param(n, rand_seed, spectrum, eye=False, phi=None):
+    """Generate a target, optionally conjugated by planar rotations in radians.
+
+    Adjacent coordinate pairs rotate by phi; an unpaired final coordinate is fixed.
+    """
     g=torch.Generator().manual_seed(rand_seed)
     
     random_mat1 = torch.randn((n,n),generator=g)
@@ -226,6 +230,15 @@ def make_target_param(n, rand_seed, spectrum, eye=False):
     random_mat2 = torch.randn((n,n),generator=g)
     U, _ = torch.linalg.qr(random_mat1)
     Vt, _ = torch.linalg.qr(random_mat2)
+    if phi is not None:
+        R = torch.eye(n, dtype=U.dtype, device=U.device)
+        indices = torch.arange(0, n - 1, 2, device=U.device)
+        R[indices, indices] = math.cos(phi)
+        R[indices + 1, indices + 1] = math.cos(phi)
+        R[indices, indices + 1] = -math.sin(phi)
+        R[indices + 1, indices] = math.sin(phi)
+        U=R@U
+        Vt=Vt@R.T
     s_values = torch.logspace(spectrum[0], spectrum[1], steps=n)  # ranges from 10^spectrum[0] to 10^spectrum[1]
 
     S = torch.diag(s_values)

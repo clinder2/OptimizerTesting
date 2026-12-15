@@ -1,0 +1,68 @@
+{
+  "kind": "one_step_coordinate_equivariance_diagnostic_not_protocol_reproduction",
+  "dtype": "float64",
+  "device": "cpu",
+  "torch": "2.5.1",
+  "numpy": "2.1.3",
+  "python": "3.12.3",
+  "optimizer_path": "/Users/christopherlinder/Desktop/VariationalStiefelOptimizer",
+  "target_eigenvalues": [
+    1,
+    1,
+    0.001,
+    0.001
+  ],
+  "initial_matrix_generator_scale": 0.2,
+  "learning_rate": 0.03,
+  "learning_rate_source": "previous quadratic sweep, not the unavailable protocol sequence",
+  "betas": [
+    0.9,
+    0.95
+  ],
+  "epsilon": 1e-05,
+  "inner_product": "Canonical",
+  "expm_method": "ForwardEuler",
+  "inner_iter": 10,
+  "baseline_update_norm": 0.09476552553912307,
+  "runs": [
+    {
+      "phi": 0.0,
+      "initial_loss": 0.13402756007111297,
+      "loss_relative_difference": 0.0,
+      "gradient_covariance_relative_defect": 0.0,
+      "first_moment_covariance_relative_defect": 0.0,
+      "second_moment_covariance_relative_defect": 0.0,
+      "normalized_direction_covariance_relative_defect": 0.0,
+      "isotropic_direction_covariance_relative_defect": 0.0,
+      "weight_covariance_defect": 0.0,
+      "weight_covariance_defect_over_update_norm": 0.0,
+      "orthogonality_defect": 8.391781364484131e-16
+    },
+    {
+      "phi": 1e-06,
+      "initial_loss": 0.13402756007111288,
+      "loss_relative_difference": 6.212657068643695e-16,
+      "gradient_covariance_relative_defect": 4.038510707016658e-16,
+      "first_moment_covariance_relative_defect": 2.63958718112367e-16,
+      "second_moment_covariance_relative_defect": 1.8312642303515024e-06,
+      "normalized_direction_covariance_relative_defect": 0.007851344965054009,
+      "isotropic_direction_covariance_relative_defect": 1.8011109907223857e-16,
+      "weight_covariance_defect": 0.0007439014641673363,
+      "weight_covariance_defect_over_update_norm": 0.007849916516953452,
+      "orthogonality_defect": 4.0358336352987155e-16
+    },
+    {
+      "phi": 0.0001,
+      "initial_loss": 0.13402756007111294,
+      "loss_relative_difference": 2.0708856895478983e-16,
+      "gradient_covariance_relative_defect": 7.106994424886012e-16,
+      "first_moment_covariance_relative_defect": 2.508585139232026e-16,
+      "second_moment_covariance_relative_defect": 0.00018311178094820236,
+      "normalized_direction_covariance_relative_defect": 0.30551877754770396,
+      "isotropic_direction_covariance_relative_defect": 8.23989297556987e-17,
+      "weight_covariance_defect": 0.028943459028097022,
+      "weight_covariance_defect_over_update_norm": 0.3054218173057879,
+      "orthogonality_defect": 8.638359585246783e-16
+    }
+  ]
+}
