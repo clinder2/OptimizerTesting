@@ -1,0 +1,58 @@
+{
+  "n": 100,
+  "steps": 1000,
+  "sample_every": 10,
+  "cases": {
+    "identity": null,
+    "spectrum_0_0": [
+      0,
+      0
+    ],
+    "spectrum_0_1": [
+      0,
+      1
+    ],
+    "spectrum_0_minus3": [
+      0,
+      -3
+    ]
+  },
+  "learning_rates": [
+    0.03,
+    0.1,
+    0.3,
+    1.0,
+    3.0,
+    10.0
+  ],
+  "beta2_values": [
+    0.7,
+    0.85,
+    0.95
+  ],
+  "schedules": [
+    "constant",
+    "cosine"
+  ],
+  "tuning_seeds": [
+    2,
+    3
+  ],
+  "evaluation_seeds": [
+    0,
+    1,
+    4
+  ],
+  "selection": "minimum median final loss over both tuning seeds, independently per target",
+  "cosine_schedule": {
+    "warmup_fraction": 0.1,
+    "decay_end_fraction": 0.5,
+    "min_lr": 6e-05
+  },
+  "optimizer": "WhiteningShampoo(pure=True); existing AdaGrad grafting is enabled",
+  "source_sha256": "1fb4d35056b467822f6013634408ef49307f084d08a7db165c22da159c05e242",
+  "python": "3.13.3 (main, Apr  8 2025, 13:54:08) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "torch": "2.14.1",
+  "platform": "macOS-14.6-arm64-arm-64bit-Mach-O",
+  "torch_threads": 1
+}

@@ -1,0 +1,26 @@
+{
+  "identity": {
+    "schedule": "constant",
+    "beta2": 0.95,
+    "lr": 0.1,
+    "median_tuning_loss": 1.0965399454311285e-22
+  },
+  "spectrum_0_0": {
+    "schedule": "cosine",
+    "beta2": 0.85,
+    "lr": 3.0,
+    "median_tuning_loss": 2.5501541321888178e-14
+  },
+  "spectrum_0_1": {
+    "schedule": "constant",
+    "beta2": 0.95,
+    "lr": 0.3,
+    "median_tuning_loss": 0.0003229970170650631
+  },
+  "spectrum_0_minus3": {
+    "schedule": "cosine",
+    "beta2": 0.95,
+    "lr": 1.0,
+    "median_tuning_loss": 0.0013882384519092739
+  }
+}
